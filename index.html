@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TiberiasCHOIR Harapan Indah</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#4c1ad1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TiberiasCHOIR">
+  <style>
+    html,body{margin:0;height:100%;background:#4c1ad1;color:#fff;font:16px system-ui,sans-serif}
+    iframe{display:block;border:0;width:100%;height:100vh;height:100dvh;background:#f6f2ff}
+    p{margin:0;padding:24px;text-align:center}
+  </style>
+</head>
+<body>
+  <script>
+    // GANTI dengan URL web app Apps Script kamu (yang berakhiran /exec)
+    var EXEC_URL = 'PASTE_URL_EXEC_DI_SINI';
+
+    if (EXEC_URL.indexOf('https://script.google.com/') !== 0) {
+      document.body.innerHTML = '<p>EXEC_URL di index.html belum diisi.</p>';
+    } else {
+      var page = (new URLSearchParams(location.search).get('page') || 'index').replace(/[^a-z]/g, '');
+      var frame = document.createElement('iframe');
+      frame.title = 'Aplikasi absensi';
+      frame.allow = 'clipboard-write';
+      frame.src = EXEC_URL + '?page=' + page;
+      document.body.appendChild(frame);
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>
